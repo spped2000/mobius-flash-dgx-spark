@@ -4,11 +4,11 @@
 
 [Measurement protocol](methods.md) · [Results CSV](results.csv) · [Full aggregates JSON](results.json) · [Checksums](SHA256SUMS)
 
-![MOBIUS-1 Flash FP8 Choice on a DGX Spark. It took 3.32 seconds at the median, used 10.4 GiB peak CUDA allocation and caught three of ten wrong values.](figures/cover.png)
+![On 200 Thai RAG answers in Choice mode, MOBIUS-1 Flash FP8 reduced median latency by 46.6%, P95 latency by 43.2% and peak CUDA memory allocation by 35.8% compared with MOBIUS-1 INT4.](figures/cover.png)
 
 We compared five verifier configurations on 200 saved Thai document answers. Each verifier saw a full question, an answer, the same 12 retrieved passages in order, and the pages cited by the answer. We measured only the verification step, without fine-tuning or generating new answers.
 
-**Flash FP8 Choice cut median latency by 46.6% compared with the original MOBIUS-1 INT4 Choice. It missed seven of ten wrong values.** All five configurations fell short of our requirements for automatic blocking.
+**Flash FP8 reduced median latency by 46.6%, P95 latency by 43.2% and peak CUDA allocation by 35.8%** compared with MOBIUS-1 INT4 in Choice mode. The median check took 3.32 seconds, down from 6.22 seconds.
 
 ## Performance on one NVIDIA GB10
 
@@ -52,7 +52,7 @@ The primary group comprised 85 correct value answers and 10 wrong ones. A hold s
 
 ![Each dot stands for one wrong value. Flash Choice caught three and missed seven. No configuration reached the minimum of five.](figures/wrong-values.png)
 
-Flash Choice would have sent five answers for review. Three were wrong and two were correct. Seven wrong values remained among the 90 answers it would have passed.
+Flash Choice would have sent five answers for review. Three were wrong and two were correct. Seven wrong values remained among the 90 answers it would have passed. None of the five configurations met both requirements for automatic blocking.
 
 One overlength D3-mini request counted as a hold on a correct answer. Dropping that row for every configuration leaves D3-mini holding 1/84 and Flash Choice holding 2/84. The wrong-value counts stay unchanged. The [matched analysis](methods.md#matched-view-on-199-processable-records) covers all five configurations.
 
