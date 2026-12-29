@@ -1,0 +1,343 @@
+{
+  "test_date": "2026-12-29",
+  "machine": "NVIDIA DGX Spark (GB10)",
+  "training": false,
+  "cohort": {
+    "n": 200,
+    "correct_value": 85,
+    "wrong_value": 10,
+    "valid_absence": 28,
+    "wrong_absence": 71,
+    "other": 6
+  },
+  "classification": "Choice uses the most probable class and flags contradicted or insufficient. Verify flags a support probability below 0.5. An overlength D3-mini item was counted as held and assigned support zero for AUC. Common 199 excludes that item.",
+  "primary": "held <=4/85 and detected >=5/10",
+  "flash_alternative": "AUC >=0.92 and p50 <= 2 x D3-mini p50 (2.18s)",
+  "flash_pass": false,
+  "parity_int4_choice_max_abs_diff": 0,
+  "uncertainty": "Marginal 95% Wilson intervals in percent from aggregate counts, no cluster correction, no paired significance claim.",
+  "timing": "Warm up on five rows. Batch size 1 with CUDA synchronization. P50 and P95 on accepted rows only. Hardware measurements rounded, MemAvailable affected by concurrent CPU activity.",
+  "results": [
+    {
+      "name": "D3-mini Choice",
+      "held_correct": {
+        "count": 2,
+        "total": 85,
+        "pct": 2.35,
+        "wilson95_pct": [
+          0.65,
+          8.18
+        ]
+      },
+      "detected_wrong": {
+        "count": 1,
+        "total": 10,
+        "pct": 10,
+        "wilson95_pct": [
+          1.79,
+          40.42
+        ]
+      },
+      "auc": 0.92,
+      "posthoc_max_detected_at_4_held": 4,
+      "held_valid_absence": {
+        "count": 12,
+        "total": 28,
+        "pct": 42.86,
+        "wilson95_pct": [
+          26.51,
+          60.93
+        ]
+      },
+      "detected_false_absence": {
+        "count": 34,
+        "total": 71,
+        "pct": 47.89,
+        "wilson95_pct": [
+          36.68,
+          59.31
+        ]
+      },
+      "rejected": 1,
+      "p50_s": 1.09,
+      "p95_s": 1.38,
+      "load_s": 64,
+      "peak_cuda_allocated_gib": 9.4,
+      "peak_cuda_reserved_gib": 9.4,
+      "peak_rss_gib": 9.5,
+      "meets_primary": false,
+      "common199": {
+        "held_of_84": 1,
+        "detected_of_10": 1,
+        "auc": 0.93,
+        "posthoc_max_detected_at_4_held": 5
+      },
+      "timed_n": 199,
+      "mem_available_before_gib": 79.2,
+      "mem_available_min_sampled_gib": 63.9
+    },
+    {
+      "name": "Flash FP8 Choice",
+      "held_correct": {
+        "count": 2,
+        "total": 85,
+        "pct": 2.35,
+        "wilson95_pct": [
+          0.65,
+          8.18
+        ]
+      },
+      "detected_wrong": {
+        "count": 3,
+        "total": 10,
+        "pct": 30,
+        "wilson95_pct": [
+          10.78,
+          60.32
+        ]
+      },
+      "auc": 0.92,
+      "posthoc_max_detected_at_4_held": 4,
+      "held_valid_absence": {
+        "count": 0,
+        "total": 28,
+        "pct": 0,
+        "wilson95_pct": [
+          0,
+          12.06
+        ]
+      },
+      "detected_false_absence": {
+        "count": 19,
+        "total": 71,
+        "pct": 26.76,
+        "wilson95_pct": [
+          17.85,
+          38.05
+        ]
+      },
+      "rejected": 0,
+      "p50_s": 3.32,
+      "p95_s": 4.19,
+      "load_s": 9,
+      "peak_cuda_allocated_gib": 10.4,
+      "peak_cuda_reserved_gib": 10.5,
+      "peak_rss_gib": 5.8,
+      "meets_primary": false,
+      "common199": {
+        "held_of_84": 2,
+        "detected_of_10": 3,
+        "auc": 0.92,
+        "posthoc_max_detected_at_4_held": 4
+      },
+      "timed_n": 200,
+      "mem_available_before_gib": 78.2,
+      "mem_available_min_sampled_gib": 62.6
+    },
+    {
+      "name": "Flash FP8 Verify",
+      "held_correct": {
+        "count": 2,
+        "total": 85,
+        "pct": 2.35,
+        "wilson95_pct": [
+          0.65,
+          8.18
+        ]
+      },
+      "detected_wrong": {
+        "count": 2,
+        "total": 10,
+        "pct": 20,
+        "wilson95_pct": [
+          5.67,
+          50.98
+        ]
+      },
+      "auc": 0.88,
+      "posthoc_max_detected_at_4_held": 3,
+      "held_valid_absence": {
+        "count": 0,
+        "total": 28,
+        "pct": 0,
+        "wilson95_pct": [
+          0,
+          12.06
+        ]
+      },
+      "detected_false_absence": {
+        "count": 13,
+        "total": 71,
+        "pct": 18.31,
+        "wilson95_pct": [
+          11.02,
+          28.85
+        ]
+      },
+      "rejected": 0,
+      "p50_s": 3.32,
+      "p95_s": 4.16,
+      "load_s": 5,
+      "peak_cuda_allocated_gib": 10.5,
+      "peak_cuda_reserved_gib": 10.8,
+      "peak_rss_gib": 5.8,
+      "meets_primary": false,
+      "common199": {
+        "held_of_84": 2,
+        "detected_of_10": 2,
+        "auc": 0.88,
+        "posthoc_max_detected_at_4_held": 4
+      },
+      "timed_n": 200,
+      "mem_available_before_gib": 78.5,
+      "mem_available_min_sampled_gib": 61.1
+    },
+    {
+      "name": "MOBIUS-1 INT4 Choice",
+      "held_correct": {
+        "count": 3,
+        "total": 85,
+        "pct": 3.53,
+        "wilson95_pct": [
+          1.21,
+          9.87
+        ]
+      },
+      "detected_wrong": {
+        "count": 2,
+        "total": 10,
+        "pct": 20,
+        "wilson95_pct": [
+          5.67,
+          50.98
+        ]
+      },
+      "auc": 0.94,
+      "posthoc_max_detected_at_4_held": 3,
+      "held_valid_absence": {
+        "count": 0,
+        "total": 28,
+        "pct": 0,
+        "wilson95_pct": [
+          0,
+          12.06
+        ]
+      },
+      "detected_false_absence": {
+        "count": 24,
+        "total": 71,
+        "pct": 33.8,
+        "wilson95_pct": [
+          23.88,
+          45.38
+        ]
+      },
+      "rejected": 0,
+      "p50_s": 6.22,
+      "p95_s": 7.38,
+      "load_s": 26,
+      "peak_cuda_allocated_gib": 16.2,
+      "peak_cuda_reserved_gib": 16.7,
+      "peak_rss_gib": 3.3,
+      "meets_primary": false,
+      "common199": {
+        "held_of_84": 3,
+        "detected_of_10": 2,
+        "auc": 0.95,
+        "posthoc_max_detected_at_4_held": 3
+      },
+      "timed_n": 200,
+      "mem_available_before_gib": 79.8,
+      "mem_available_min_sampled_gib": 57.9
+    },
+    {
+      "name": "MOBIUS-1 INT4 Verify",
+      "held_correct": {
+        "count": 5,
+        "total": 85,
+        "pct": 5.88,
+        "wilson95_pct": [
+          2.54,
+          13.04
+        ]
+      },
+      "detected_wrong": {
+        "count": 3,
+        "total": 10,
+        "pct": 30,
+        "wilson95_pct": [
+          10.78,
+          60.32
+        ]
+      },
+      "auc": 0.92,
+      "posthoc_max_detected_at_4_held": 3,
+      "held_valid_absence": {
+        "count": 2,
+        "total": 28,
+        "pct": 7.14,
+        "wilson95_pct": [
+          1.98,
+          22.65
+        ]
+      },
+      "detected_false_absence": {
+        "count": 11,
+        "total": 71,
+        "pct": 15.49,
+        "wilson95_pct": [
+          8.88,
+          25.65
+        ]
+      },
+      "rejected": 0,
+      "p50_s": 6.36,
+      "p95_s": 7.51,
+      "load_s": 25,
+      "peak_cuda_allocated_gib": 16.5,
+      "peak_cuda_reserved_gib": 16.9,
+      "peak_rss_gib": 3.3,
+      "meets_primary": false,
+      "common199": {
+        "held_of_84": 4,
+        "detected_of_10": 3,
+        "auc": 0.93,
+        "posthoc_max_detected_at_4_held": 4
+      },
+      "timed_n": 200,
+      "mem_available_before_gib": 79.8,
+      "mem_available_min_sampled_gib": 57
+    }
+  ],
+  "title": "MOBIUS-1 Flash FP8 on NVIDIA DGX Spark for Thai RAG verification",
+  "publisher": "PreMize",
+  "release_scope": "Only aggregate observations. Private evaluation items and per-item predictions are excluded.",
+  "interpretation": "The 95 value answers are the primary population. The 99 abstentions are reported separately. The other six contributed to timing where processed. No fine-tuning during this comparison.",
+  "protocol": {
+    "batch_size": 1,
+    "warmup": 5,
+    "passages": 12,
+    "other_gpu_work": false,
+    "shared_memory": true,
+    "concurrent_cpu_activity": true,
+    "quantization_controlled": false,
+    "reported_values_rounded": true,
+    "stop_rule": "Proceed only if main quality gate passes, or Flash meets both the AUC and latency requirements. No configuration met the main quality gate. Neither Flash mode met the alternative."
+  },
+  "models": {
+    "flash": {
+      "repository": "vllm-sr/mobius-1-flash-FP8",
+      "revision": "1605cd405eba4a812ff7204cc465950428260278"
+    },
+    "int4": {
+      "repository": "vllm-sr/mobius-1-INT4",
+      "revision": "29f113073eb92b5894312f5a044946994edd5ed9"
+    },
+    "d3mini": {
+      "repository": "vllm-sr/d3-mini",
+      "revision": null,
+      "comment": "Exact revision not independently established for this specific run."
+    }
+  },
+  "methods": "methods.md"
+}

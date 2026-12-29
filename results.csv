@@ -1,0 +1,6 @@
+configuration,p50_s,p95_s,peak_cuda_allocated_gib,peak_cuda_reserved_gib,peak_rss_gib,load_s,timed_rows,rejected,flagged_correct_of_85,flagged_wrong_of_10,wrong_recall_wilson95_low_pct,wrong_recall_wilson95_high_pct,roc_auc_value,flagged_correct_abstention_of_28,flagged_false_abstention_of_71,matched199_flagged_correct_of_84,matched199_flagged_wrong_of_10,matched199_roc_auc_value,sys_mem_available_before_gib,sys_mem_available_min_sampled_gib
+D3-mini Choice,1.09,1.38,9.4,9.4,9.5,64,199,1,2,1,1.79,40.42,0.92,12,34,1,1,0.93,79.2,63.9
+Flash FP8 Choice,3.32,4.19,10.4,10.5,5.8,9,200,0,2,3,10.78,60.32,0.92,0,19,2,3,0.92,78.2,62.6
+Flash FP8 Verify,3.32,4.16,10.5,10.8,5.8,5,200,0,2,2,5.67,50.98,0.88,0,13,2,2,0.88,78.5,61.1
+MOBIUS-1 INT4 Choice,6.22,7.38,16.2,16.7,3.3,26,200,0,3,2,5.67,50.98,0.94,0,24,3,2,0.95,79.8,57.9
+MOBIUS-1 INT4 Verify,6.36,7.51,16.5,16.9,3.3,25,200,0,5,3,10.78,60.32,0.92,2,11,4,3,0.93,79.8,57
